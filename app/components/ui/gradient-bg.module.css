@@ -1,0 +1,34 @@
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    #0d0d14 0%,
+    #1a0d2e 20%,
+    #0d1a2e 40%,
+    #0d2e1a 60%,
+    #2e1a0d 80%,
+    #0d0d14 100%
+  );
+  background-size: 400% 400%;
+  animation: rainbowShift 18s ease infinite;
+}
+
+@keyframes rainbowShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

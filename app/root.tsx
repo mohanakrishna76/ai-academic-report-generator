@@ -1,30 +1,32 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
 
-import type { Route } from "./+types/root";
-import colorSchemeApi from "@dazl/color-scheme/client?url";
-import { ErrorBoundary as ErrorBoundaryRoot } from "~/components/error-boundary/error-boundary";
+import type { Route } from './+types/root';
+import colorSchemeApi from '@dazl/color-scheme/client?url';
+import { ErrorBoundary as ErrorBoundaryRoot } from '~/components/error-boundary/error-boundary';
+import { AuthProvider } from '~/context/auth-context';
+import { ReportsProvider } from '~/context/reports-context';
 
-import "./styles/reset.css";
-import "./styles/global.css";
-import "./styles/theme.css";
-import { useColorScheme } from "@dazl/color-scheme/react";
-import favicon from "/favicon.svg";
+import './styles/reset.css';
+import './styles/global.css';
+import './styles/theme.css';
+import { useColorScheme } from '@dazl/color-scheme/react';
+import favicon from '/favicon.svg';
 
 export const links: Route.LinksFunction = () => [
   {
-    rel: "icon",
+    rel: 'icon',
     href: favicon,
-    type: "image/svg+xml",
+    type: 'image/svg+xml',
   },
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
+  { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
   {
-    rel: "preconnect",
-    href: "https://fonts.gstatic.com",
-    crossOrigin: "anonymous",
+    rel: 'preconnect',
+    href: 'https://fonts.gstatic.com',
+    crossOrigin: 'anonymous',
   },
   {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap",
+    rel: 'stylesheet',
+    href: 'https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap',
   },
 ];
 
@@ -49,7 +51,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <AuthProvider>
+      <ReportsProvider>
+        <Outlet />
+      </ReportsProvider>
+    </AuthProvider>
+  );
 }
 
 export const ErrorBoundary = ErrorBoundaryRoot;
